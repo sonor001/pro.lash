@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRO.LASH - Студия Наращивания Ресниц</title>
+    <style>
+        /* Базовые стили */
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f0f0f0;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Основной контейнер */
+        .container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            background: url('https://via.placeholder.com/1920x1080') no-repeat center center fixed;
+            background-size: cover;
+            text-align: center;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.7);
+        }
+
+        /* Заголовок */
+        h1 {
+            font-size: 60px;
+            margin: 0;
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        /* Подзаголовок */
+        p {
+            font-size: 20px;
+            margin-top: 20px;
+            animation: fadeIn 3s ease-in-out;
+        }
+
+        /* Кнопки */
+        .buttons {
+            margin-top: 50px;
+        }
+
+        .btn {
+            background: #ff66b2;
+            color: white;
+            padding: 15px 40px;
+            font-size: 18px;
+            border: none;
+            border-radius: 50px;
+            margin: 15px;
+            cursor: pointer;
+            transition: transform 0.3s ease, background-color 0.3s ease;
+        }
+
+        .btn:hover {
+            background: #e60073;
+            transform: scale(1.1);
+        }
+
+        /* Анимация появления */
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 3D эффект для текста */
+        .title {
+            font-size: 70px;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            perspective: 800px;
+        }
+
+        .title span {
+            display: inline-block;
+            transform: rotateY(10deg);
+            transition: transform 0.3s ease;
+        }
+
+        .title span:hover {
+            transform: rotateY(360deg);
+        }
+
+        /* Эффект параллакса */
+        .parallax {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: -1;
+            animation: moveBackground 30s infinite linear;
+        }
+
+        @keyframes moveBackground {
+            0% { background-position: 0 0; }
+            100% { background-position: 100% 100%; }
+        }
+
+        /* Стиль для секций */
+        section {
+            padding: 80px 50px;
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 40px;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        p {
+            font-size: 20px;
+            line-height: 1.6;
+            color: #666;
+        }
+
+        .section-background {
+            background-color: #fff;
+        }
+
+        .section-highlight {
+            background-color: #ff66b2;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="title">
+            <h1><span>PRO.LASH</span></h1>
+        </div>
+        <p>Студия по наращиванию ресниц в Орске, ул. Щорса 13А</p>
+        <div class="buttons">
+            <button class="btn" onclick="window.location.href='https://t.me/s0nor001'">Запись на наращивание</button>
+            <button class="btn" onclick="scrollToSection('recommendations')">Рекомендации для клиента</button>
+            <button class="btn" onclick="scrollToSection('whyChooseUs')">Почему вы должны выбрать нас</button>
+        </div>
+    </div>
+
+    <!-- Раздел "Рекомендации для клиента" -->
+    <section id="recommendations" class="section-background">
+        <h2>Рекомендации для клиента</h2>
+        <p>После наращивания ресниц важно соблюдать несколько простых правил для того, чтобы сохранить их красивыми и долговечными:</p>
+        <ul>
+            <li>Не мочить ресницы в течение первых 24 часов.</li>
+            <li>Избегайте применения жирных средств для ухода за кожей вокруг глаз.</li>
+            <li>Регулярно расчесывайте ресницы мягкой щеточкой.</li>
+            <li>Старайтесь не тереть глаза, чтобы не повредить ресницы.</li>
+        </ul>
+    </section>
+
+    <!-- Раздел "Почему выбрать нас" -->
+    <section id="whyChooseUs" class="section-highlight">
+        <h2>Почему вы должны выбрать нас?</h2>
+        <p>PRO.LASH — это удобное местоположение, профессиональный мастер с самыми лучшими ценами в городе и более ста довольных клиентов. Мы заботимся о вашем комфорте и результате!</p>
+    </section>
+
+    <!-- Параллаксовый эффект -->
+    <div class="parallax"></div>
+
+    <script>
+        // Функция для прокрутки к секциям
+        function scrollToSection(id) {
+            const element = document.getElementById(id);
+            window.scrollTo({
+                top: element.offsetTop - 50,
+                behavior: 'smooth'
+            });
+        }
+    </script>
+
+</body>
+</html>
